@@ -1,0 +1,29 @@
+name: Update
+# Takes over the newest release of the agent.
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          AGENT: werkright/werkright-agent
+        run: |
+          TAG=$(gh release view --repo "$AGENT" --json tagName -q .tagName)
+          gh release download "$TAG" --repo "$AGENT" -p SHA256SUMS -D /tmp
+          git clone -q --depth 1 --branch "$TAG" "https://github.com/$AGENT.git" /tmp/agent
+          mkdir -p "$(dirname bucket/werkright.json)"
+          /tmp/agent/packaging/render.sh "${TAG#v}" /tmp/SHA256SUMS /tmp/agent/packaging/werkright.json > /tmp/new
+          mv /tmp/new bucket/werkright.json
+          git add bucket/werkright.json
+          git diff --cached --quiet && exit 0
+          git -c user.name=0-don -c user.email=0-don@users.noreply.github.com commit -m "werkright ${TAG#v}"
+          git push
