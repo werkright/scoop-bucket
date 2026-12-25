@@ -27,3 +27,24 @@ jobs:
           git diff --cached --quiet && exit 0
           git -c user.name=0-don -c user.email=0-don@users.noreply.github.com commit -m "werkright ${TAG#v}"
           git push
+
+  test:
+    if: github.event_name == 'workflow_dispatch'
+    needs: update
+    runs-on: windows-2025
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - run: |
+          iex "& {$(irm get.scoop.sh)} -RunAsAdmin"
+          $env:PATH = "$HOME\scoop\shims;$env:PATH"
+          scoop bucket add werkright https://github.com/werkright/scoop-bucket
+          scoop install werkright
+          werkright --version
+          if ($LASTEXITCODE) { exit 1 }
+      - name: The PowerShell way of the website
+        run: |
+          irm https://github.com/werkright/werkright-agent/releases/latest/download/werkright-windows-x64.zip -OutFile "$env:TEMP\werkright.zip"
+          Expand-Archive "$env:TEMP\werkright.zip" "$env:TEMP\werkright" -Force
+          & "$env:TEMP\werkright\werkright.exe" --version
