@@ -1,16 +1,16 @@
 {
-  "version": "0.1.21",
+  "version": "0.1.22",
   "description": "Connects your own AI assistant to werkright, a CLI and MCP server for job search and applications",
   "homepage": "https://werkright.com",
   "license": "AGPL-3.0-only",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/werkright/werkright-agent/releases/download/v0.1.21/werkright-windows-x64.zip",
-      "hash": "34a95c213533b19205a6e90b44cf48d0c73728627890c2ae5a1d3f8e6c133ad8"
+      "url": "https://github.com/werkright/werkright-agent/releases/download/v0.1.22/werkright-windows-x64.zip",
+      "hash": "a55a374109b5d37788c4c3ce8bccb30f2438effe16607853e574ba105d09041c"
     },
     "arm64": {
-      "url": "https://github.com/werkright/werkright-agent/releases/download/v0.1.21/werkright-windows-arm64.zip",
-      "hash": "a96affdaebbc0332506f46bf5e332cf0a891620e8af4865c8a3a3ca69c53d4c3"
+      "url": "https://github.com/werkright/werkright-agent/releases/download/v0.1.22/werkright-windows-arm64.zip",
+      "hash": "c816fa029aa8534c0f5647c2cbab3b6b4d6a3002cff33b905325cc95cf831bc4"
     }
   },
   "bin": "werkright.exe",
