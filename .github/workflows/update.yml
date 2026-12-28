@@ -19,6 +19,10 @@ jobs:
         run: |
           TAG=$(gh release view --repo "$AGENT" --json tagName -q .tagName)
           gh release download "$TAG" --repo "$AGENT" -p SHA256SUMS -D /tmp
+          # The hashes have to come from the agent's own release workflow, and never from an older release than the present one.
+          gh attestation verify /tmp/SHA256SUMS --repo "$AGENT" --signer-workflow "$AGENT/.github/workflows/release.yml"
+          NOW=$(grep -m1 version bucket/werkright.json | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
+          [ "$(printf '%s\n%s\n' "$NOW" "${TAG#v}" | sort -V | tail -1)" = "${TAG#v}" ]
           git clone -q --depth 1 --branch "$TAG" "https://github.com/$AGENT.git" /tmp/agent
           mkdir -p "$(dirname bucket/werkright.json)"
           /tmp/agent/packaging/render.sh "${TAG#v}" /tmp/SHA256SUMS /tmp/agent/packaging/werkright.json > /tmp/new
